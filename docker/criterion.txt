@@ -1,0 +1,20 @@
+Pass criterion, written 2026-12-28 02:10 CET before any evaluation run and before the .h5 files were opened.
+
+Inference only, authors' released weights and test files, all samples, no sample left out.
+Absolute error |prediction - label| in seconds; std is the population std (numpy default), as in the notebooks.
+Prediction in seconds = output + Mean (6-image model), output * Variance + Mean (single-image model),
+with the Mean and Variance stored in the test file (as the authors do).
+Intervals of Table IV: (i-1, i] as in the paper's class definition, label 0 in the first one;
+the other rule, [i-1, i), is printed for information.
+
+C0 The checkpoints load with strict=True; their shapes decide the number of frames (6 or 3).
+C1 6 frames, Tables II/III: 0.753 +/- 0.687 s. Tolerance 0.02 s on the mean and on the std.
+C2 1 frame, Tables II/III: 0.879 +/- 0.762 s. Tolerance 0.02 s on both.
+C3 Table IV: 1038 samples (sum of the table); counts 348 211 188 147 86 58, each within 3;
+   errors 0.6027 0.6446 0.7547 0.7189 0.9502 1.8369, each within 0.05 s.
+C4 Constant baseline 1.382 +/- 0.839 s, tolerance 0.02 s. Predicted constant: 2.23 s (paper text, primary);
+   the file's Mean is reported as well. On the 6-image labels.
+C5 Authors' notebooks run (paths changed only): the 6-image one prints the same mean and std as my script (0.005 s);
+   the single-image one, which skips labels < 4.0 s, gives its recorded output 134 samples, 1.8487, 0.8437 (0.005 s).
+
+success: C0, C1, C2 and C3 hold. partial: the models run but one of them does not. C4 and C5 are reported either way.
